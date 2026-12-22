@@ -440,6 +440,8 @@ const kindInfo = {
 
 const daysList = document.querySelector('#days-list');
 const daySwitcher = document.querySelector('.day-switcher');
+const daySwitcherWrap = document.querySelector('.day-switcher-wrap');
+const dayTabsAnchor = document.querySelector('.day-tabs-anchor');
 const statusText = document.querySelector('#selection-status span');
 const departureCard = document.querySelector('[data-departure]');
 const fontButton = document.querySelector('.font-button');
@@ -678,6 +680,16 @@ function scrollToPageTop() {
   });
 }
 
+function scrollToDayTabs() {
+  const stickyOffset = Number.parseFloat(getComputedStyle(daySwitcherWrap).top) || 0;
+  const top = dayTabsAnchor.getBoundingClientRect().top + window.scrollY - stickyOffset;
+  window.scrollTo({
+    top: Math.max(0, top),
+    left: 0,
+    behavior: reduceMotion.matches ? 'auto' : 'smooth'
+  });
+}
+
 function selectDay(day, shouldScroll = true) {
   const showAll = day === 'all';
   const selectedTab = dayTabs.find((tab) => tab.dataset.day === day);
@@ -711,7 +723,11 @@ function selectDay(day, shouldScroll = true) {
   }
 
   if (shouldScroll) {
-    scrollToPageTop();
+    if (showAll) {
+      scrollToPageTop();
+    } else {
+      scrollToDayTabs();
+    }
   }
 }
 

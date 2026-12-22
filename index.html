@@ -11,7 +11,7 @@
     if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
   </script>
   <link rel="stylesheet" href="styles.css?v=32">
-  <script src="app.js?v=105" defer></script>
+  <script src="app.js?v=106" defer></script>
 </head>
 <body class="is-overview">
   <a class="skip-link" href="#itinerary">直接查看行程</a>
@@ -79,6 +79,7 @@
         <p>先看全部，也可以只看某一天</p>
       </div>
 
+      <div class="day-tabs-anchor" aria-hidden="true"></div>
       <div class="day-switcher-wrap">
         <div class="day-switcher" role="group" aria-label="选择要查看的行程日期"></div>
       </div>
